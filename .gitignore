@@ -1,0 +1,25 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地数据库（首次启动会自动生成并灌演示数据）
+*.db
+*.db-journal
+
+# 前端
+node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# 部署/运行产物
+data/
+*.log
+.env
+
+# 编辑器与系统
+.DS_Store
+.idea/
+.vscode/

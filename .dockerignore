@@ -1,0 +1,11 @@
+.venv
+**/__pycache__
+**/*.pyc
+backend/agentforge.db
+backend/*.db
+frontend/node_modules
+frontend/dist
+data
+.git
+agentforge.zip
+docs/screenshots

@@ -1,0 +1,13 @@
+services:
+  agentforge:
+    build: .
+    image: agentforge:latest
+    container_name: agentforge
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - AGENTFORGE_DB=/data/agentforge.db
+      - AGENTFORGE_AUTH=${AGENTFORGE_AUTH:-}
+    volumes:
+      - ./data:/data

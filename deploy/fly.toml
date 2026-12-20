@@ -1,0 +1,35 @@
+# 首次部署：
+#   fly launch --no-deploy        # 复制本文件到项目根目录后再执行
+#   fly volumes create agentforge_data --size 1 --region hkg
+#   fly secrets set AGENTFORGE_AUTH="demo:你的密码"
+#   fly deploy
+app = "agentforge"
+primary_region = "hkg"
+
+[build]
+
+[env]
+  AGENTFORGE_DB = "/data/agentforge.db"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/health"
+
+[[mounts]]
+  source = "agentforge_data"
+  destination = "/data"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
